@@ -27,10 +27,7 @@ _BASES: dict[Slot, tuple[Vector, Vector, Vector]] = {
 
 
 def _combine(normal: Vector, horizontal: Vector, vertical: Vector, x: int, y: int) -> Vector:
-    return tuple(
-        normal[index] + x * horizontal[index] + y * vertical[index]
-        for index in range(3)
-    )  # type: ignore[return-value]
+    return tuple(normal[index] + x * horizontal[index] + y * vertical[index] for index in range(3))  # type: ignore[return-value]
 
 
 def edge_endpoints(slot: Slot, edge: Edge) -> tuple[Vector, Vector]:
@@ -70,4 +67,3 @@ def canonical_seams() -> tuple[Seam, ...]:
             )
         )
     return tuple(seams)
-

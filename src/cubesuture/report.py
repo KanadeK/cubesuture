@@ -94,10 +94,10 @@ def render_html(manifest: ValidatedManifest, result: SolveResult) -> str:
         cards.append(
             f'<article class="face"><h3>{escape(assignment.slot)}</h3>'
             f'<img src="data:image/png;base64,{preview}" alt="{face_id}">'
-            f'<p><strong>Source:</strong> {face_id}</p>'
-            f'<p><strong>File:</strong> {file_name}</p>'
-            f'<p><strong>Transform:</strong> {assignment.transform.rotation}° clockwise, '
-            f'mirror={str(assignment.transform.mirror).lower()}</p></article>'
+            f"<p><strong>Source:</strong> {face_id}</p>"
+            f"<p><strong>File:</strong> {file_name}</p>"
+            f"<p><strong>Transform:</strong> {assignment.transform.rotation}° clockwise, "
+            f"mirror={str(assignment.transform.mirror).lower()}</p></article>"
         )
     seam_rows = "".join(
         "<tr>"
@@ -111,8 +111,8 @@ def render_html(manifest: ValidatedManifest, result: SolveResult) -> str:
     )
     findings = (
         "".join(
-            f'<li><strong>{escape(finding.code)}</strong>: {escape(finding.message)} '
-            f'<span>{escape(finding.repair)}</span></li>'
+            f"<li><strong>{escape(finding.code)}</strong>: {escape(finding.message)} "
+            f"<span>{escape(finding.repair)}</span></li>"
             for finding in result.findings
         )
         or "<li>None.</li>"
@@ -151,7 +151,7 @@ code{{font-family:ui-monospace,monospace}} span{{display:block;color:#455464}}
 <p>{escape(caveat)}</p>
 <p>Total seam score: <code>{result.total_score:.8f}</code>;
 maximum: <code>{result.max_seam_score:.8f}</code>.</p>
-<h2>Assignments</h2><section class="faces">{''.join(cards)}</section>
+<h2>Assignments</h2><section class="faces">{"".join(cards)}</section>
 <h2>Findings</h2><ul>{findings}</ul>
 <h2>Seams</h2>
 <table><thead><tr><th>Left</th><th>Right</th><th>Reverse right</th>
@@ -170,9 +170,9 @@ def write_outputs(
     *,
     emit_faces: bool,
 ) -> None:
-    json_text = json.dumps(
-        report_document(result), ensure_ascii=False, indent=2, sort_keys=True
-    ) + "\n"
+    json_text = (
+        json.dumps(report_document(result), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    )
     html_text = render_html(manifest, result)
     try:
         output.mkdir(parents=True, exist_ok=False)
@@ -188,9 +188,7 @@ def write_outputs(
             faces_directory.mkdir()
             faces = {face.face_id: face for face in manifest.faces}
             for assignment in result.assignments:
-                transformed = apply_transform(
-                    faces[assignment.face_id].image, assignment.transform
-                )
+                transformed = apply_transform(faces[assignment.face_id].image, assignment.transform)
                 transformed.save(faces_directory / f"{assignment.slot}.png", format="PNG")
     except OSError as error:
         raise OutputError(f"output could not be written: {error}") from error

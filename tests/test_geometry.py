@@ -45,4 +45,3 @@ def test_front_face_neighbors_match_the_neutral_cube_contract() -> None:
     assert frozenset({("front", "right"), ("right", "left")}) in actual
     assert frozenset({("front", "bottom"), ("down", "top")}) in actual
     assert frozenset({("front", "left"), ("left", "right")}) in actual
-

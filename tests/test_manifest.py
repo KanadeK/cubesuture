@@ -41,6 +41,44 @@ def test_loads_locked_slots_and_transforms(
     )
 
 
+def test_absolute_input_path_is_sanitized_in_validated_manifest(
+    continuous_cube: dict[str, Path], tmp_path: Path
+) -> None:
+    document = infer_document(continuous_cube)
+    document["faces"][0]["file"] = str(continuous_cube["back"])
+
+    manifest = load_manifest(write_manifest(tmp_path, document))
+
+    assert manifest.faces[0].file == "back.png"
+
+
+@pytest.mark.parametrize(
+    ("mutate", "message"),
+    [
+        (
+            lambda document: document["faces"][0].update({"mirror": "false"}),
+            "mirror must be a boolean",
+        ),
+        (
+            lambda document: document.update({"anchor": {"face_id": "id-front", "slot": "front"}}),
+            "anchor is only valid in infer mode",
+        ),
+        (
+            lambda document: document["faces"][1].update({"slot": "front"}),
+            "locked faces must use every slot exactly once",
+        ),
+    ],
+)
+def test_rejects_locked_manifest_contract_violations(
+    continuous_cube: dict[str, Path], tmp_path: Path, mutate: object, message: str
+) -> None:
+    document = locked_document(continuous_cube)
+    mutate(document)  # type: ignore[operator]
+
+    with pytest.raises(InputError, match=message):
+        load_manifest(write_manifest(tmp_path, document))
+
+
 @pytest.mark.parametrize(
     ("mutate", "message"),
     [

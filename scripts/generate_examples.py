@@ -51,8 +51,7 @@ def directional_face(slot: Slot, size: int = 32) -> Image.Image:
         for column in range(size):
             x = -1 + 2 * column / (size - 1)
             vector = (
-                normal[index] + x * horizontal[index] + y * vertical[index]
-                for index in range(3)
+                normal[index] + x * horizontal[index] + y * vertical[index] for index in range(3)
             )
             pixels.extend(round((component + 1) * 127.5) for component in vector)
     return Image.frombytes("RGB", (size, size), bytes(pixels))
@@ -84,9 +83,7 @@ def generate(output: Path) -> None:
         {
             "schema_version": 1,
             "mode": "infer",
-            "faces": [
-                {"id": FACE_IDS[slot], "file": FILES[slot]} for slot in face_order
-            ],
+            "faces": [{"id": FACE_IDS[slot], "file": FILES[slot]} for slot in face_order],
             "anchor": {"face_id": FACE_IDS["front"], "slot": "front"},
         },
     )
