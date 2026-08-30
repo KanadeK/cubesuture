@@ -49,8 +49,27 @@ def verify_generated_examples(temporary: Path) -> None:
     if regenerated != committed:
         raise RuntimeError("regenerated example file set differs from committed examples")
     for relative in committed:
-        if (generated / relative).read_bytes() != (committed_root / relative).read_bytes():
-            raise RuntimeError(f"regenerated example differs: {relative}")
+        regenerated_path = generated / relative
+        committed_path = committed_root / relative
+        if relative.suffix == ".png":
+            with (
+                Image.open(regenerated_path) as regenerated_image,
+                Image.open(committed_path) as committed_image,
+            ):
+                regenerated_pixels = (
+                    regenerated_image.mode,
+                    regenerated_image.size,
+                    regenerated_image.tobytes(),
+                )
+                committed_pixels = (
+                    committed_image.mode,
+                    committed_image.size,
+                    committed_image.tobytes(),
+                )
+            if regenerated_pixels != committed_pixels:
+                raise RuntimeError(f"regenerated example pixels differ: {relative}")
+        elif regenerated_path.read_bytes() != committed_path.read_bytes():
+            raise RuntimeError(f"regenerated example text differs: {relative}")
 
 
 def verify_wheel(wheel: Path) -> None:
