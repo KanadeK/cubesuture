@@ -85,6 +85,8 @@ def _read_document(path: Path) -> dict[str, object]:
         if path.stat().st_size > MAX_MANIFEST_BYTES:
             raise InputError("manifest exceeds the 1 MiB limit")
         text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as error:
+        raise InputError("manifest is not valid UTF-8") from error
     except OSError as error:
         raise InputError(f"manifest is not readable: {error}") from error
     try:

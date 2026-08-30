@@ -115,3 +115,11 @@ def test_rejects_mismatched_face_sizes(continuous_cube: dict[str, Path], tmp_pat
 
     with pytest.raises(InputError, match="same dimensions"):
         load_manifest(write_manifest(tmp_path, infer_document(continuous_cube)))
+
+
+def test_rejects_manifest_that_is_not_utf8(tmp_path: Path) -> None:
+    manifest_path = tmp_path / "cube.json"
+    manifest_path.write_bytes(b"\xff")
+
+    with pytest.raises(InputError, match="manifest is not valid UTF-8"):
+        load_manifest(manifest_path)

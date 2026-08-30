@@ -48,6 +48,7 @@ Stable exit codes:
 ```
 
 - `faces` contains exactly six unique IDs and six unique files.
+- The manifest file is UTF-8 JSON and no larger than 1 MiB.
 - In `infer` mode, slot and transform fields are omitted. An optional anchor fixes one face to one semantic slot with identity transform. Without one, the lexicographically first face is anchored to `front`, and the report marks absolute orientation arbitrary.
 - In `locked` mode, every face declares one unique `slot`; optional `rotation` (`0`, `90`, `180`, `270`, clockwise) and `mirror` (horizontal before rotation) describe the current layout.
 - Relative files resolve from the manifest directory. Inputs must be regular, readable, same-size square PNG/JPEG/WebP images, at least 4x4 and at most 64 megapixels each.

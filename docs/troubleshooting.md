@@ -18,6 +18,7 @@ Common repairs:
 
 | Error contains | Repair |
 | --- | --- |
+| `not valid UTF-8` | Save the manifest as UTF-8 text, then validate it again |
 | `unknown field` | Correct the spelling or remove the unsupported field; do not rely on it being ignored |
 | `exactly six faces` | Supply six manifest entries |
 | `IDs must be unique` | Give every logical face a distinct `id` |

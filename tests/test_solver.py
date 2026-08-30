@@ -75,6 +75,26 @@ def test_marks_flat_faces_as_ambiguous(tmp_path: Path) -> None:
     assert [finding.code for finding in result.findings] == ["ambiguous-solution"]
 
 
+def test_recovers_a_mirrored_face_when_mirror_search_is_enabled(
+    continuous_cube: dict[str, Path], tmp_path: Path
+) -> None:
+    with Image.open(continuous_cube["right"]) as source:
+        apply_transform(source, Transform(mirror=True)).save(continuous_cube["right"])
+
+    result = solve(
+        load_manifest(write_manifest(tmp_path, infer_document(continuous_cube))),
+        allow_mirror=True,
+        max_seam_score=0.01,
+        min_confidence_gap=0.001,
+    )
+
+    assignments = {assignment.slot: assignment for assignment in result.assignments}
+    assert result.status == "pass"
+    assert result.total_score == pytest.approx(0)
+    assert assignments["right"].face_id == "id-right"
+    assert assignments["right"].transform == Transform(mirror=True)
+
+
 def test_scores_locked_layout_and_reports_bad_seams(
     continuous_cube: dict[str, Path], tmp_path: Path
 ) -> None:
