@@ -68,7 +68,9 @@ def verify_generated_examples(temporary: Path) -> None:
                 )
             if regenerated_pixels != committed_pixels:
                 raise RuntimeError(f"regenerated example pixels differ: {relative}")
-        elif regenerated_path.read_bytes() != committed_path.read_bytes():
+        elif regenerated_path.read_text(encoding="utf-8") != committed_path.read_text(
+            encoding="utf-8"
+        ):
             raise RuntimeError(f"regenerated example text differs: {relative}")
 
 

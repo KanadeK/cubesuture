@@ -15,7 +15,7 @@ It must exit `0` on both Windows and Linux. The gate owns fresh temporary direct
 4. The locked runtime dependency set has no known audited vulnerabilities.
 5. Both sdist and wheel build from the checkout.
 6. The wheel installs into a clean virtual environment.
-7. Regenerated manifests match byte-for-byte, and regenerated PNGs match decoded mode, size, and pixels across platforms.
+7. Regenerated manifests match after platform newline normalization, and regenerated PNGs match decoded mode, size, and pixels.
 8. The installed `cubesuture` command validates and solves the committed scrambled example.
 9. The installed command returns `1` for the ambiguous example and `2` for the invalid example.
 10. The successful report contains six assignments, 12 seams, and six reopenable emitted PNGs.
