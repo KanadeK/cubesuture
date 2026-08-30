@@ -1,0 +1,34 @@
+{
+  "anchor": {
+    "face_id": "anchor-window",
+    "slot": "front"
+  },
+  "faces": [
+    {
+      "file": "c.png",
+      "id": "rear-grid"
+    },
+    {
+      "file": "f.png",
+      "id": "nadir"
+    },
+    {
+      "file": "a.png",
+      "id": "anchor-window"
+    },
+    {
+      "file": "d.png",
+      "id": "west-mark"
+    },
+    {
+      "file": "b.png",
+      "id": "east-stripe"
+    },
+    {
+      "file": "e.png",
+      "id": "zenith"
+    }
+  ],
+  "mode": "infer",
+  "schema_version": 1
+}

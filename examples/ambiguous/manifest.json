@@ -1,0 +1,34 @@
+{
+  "anchor": {
+    "face_id": "flat-front",
+    "slot": "front"
+  },
+  "faces": [
+    {
+      "file": "0.png",
+      "id": "flat-front"
+    },
+    {
+      "file": "1.png",
+      "id": "flat-right"
+    },
+    {
+      "file": "2.png",
+      "id": "flat-back"
+    },
+    {
+      "file": "3.png",
+      "id": "flat-left"
+    },
+    {
+      "file": "4.png",
+      "id": "flat-up"
+    },
+    {
+      "file": "5.png",
+      "id": "flat-down"
+    }
+  ],
+  "mode": "infer",
+  "schema_version": 1
+}
