@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+from typing import cast
+
 from PIL import Image
 
 from cubesuture.model import Edge, EdgeSamples, Transform
 
 
 def apply_transform(image: Image.Image, transform: Transform) -> Image.Image:
-    transformed = image.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if transform.mirror else image.copy()
+    transformed = (
+        image.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if transform.mirror else image.copy()
+    )
     rotations = {
         0: None,
         90: Image.Transpose.ROTATE_270,
@@ -26,7 +30,11 @@ def edge_samples(image: Image.Image, edge: Edge) -> EdgeSamples:
         "bottom": ((x, height - 1) for x in range(width)),
         "left": ((0, y) for y in range(height)),
     }
-    values = tuple(channel for point in coordinates[edge] for channel in rgb_image.getpixel(point))
+    values = tuple(
+        channel
+        for point in coordinates[edge]
+        for channel in cast(tuple[int, int, int], rgb_image.getpixel(point))
+    )
     return EdgeSamples(values=values, sample_count=len(values) // 3)
 
 
