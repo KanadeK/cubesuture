@@ -1,0 +1,70 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  github-release:
+    if: github.repository == 'KanadeK/cubesuture'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out annotated tag
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.11"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.11.20"
+
+      - name: Install locked development environment
+        run: uv sync --dev --locked
+
+      - name: Verify tag and package version
+        shell: bash
+        run: |
+          tag_type="$(git cat-file -t "$GITHUB_REF_NAME")"
+          if [[ "$tag_type" != "tag" ]]; then
+            echo "Release tags must be annotated."
+            exit 1
+          fi
+          version="$(uv run python -c 'from cubesuture import __version__; print(__version__)')"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version $version."
+            exit 1
+          fi
+
+      - name: Run the release gate
+        run: uv run python scripts/check.py
+
+      - name: Build release assets
+        run: uv build --out-dir dist --no-create-gitignore
+
+      - name: Build reproducible example archive
+        run: uv run python scripts/package_release.py dist/cubesuture-examples-0.1.0.zip
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          dist/cubesuture-0.1.0-py3-none-any.whl
+          dist/cubesuture-0.1.0.tar.gz
+          dist/cubesuture-examples-0.1.0.zip
+          --verify-tag
+          --title "CubeSuture $GITHUB_REF_NAME"
+          --notes-file RELEASE_NOTES.md
