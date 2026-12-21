@@ -108,4 +108,4 @@ uv run python scripts/check.py
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 KanadeK。
+[MITNC-1.0](LICENSE) © 2026 KanadeK。

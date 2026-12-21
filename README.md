@@ -121,4 +121,4 @@ files before they enter those tools. The dated comparison and its limitations ar
 
 ## License
 
-[MIT](LICENSE) © 2026 KanadeK.
+[MITNC-1.0](LICENSE) © 2026 KanadeK.
